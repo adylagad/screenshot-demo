@@ -1,0 +1,4 @@
+spec: openapi.yaml
+logs: logs/access.jsonl
+service: Demo E-commerce API
+threshold: 80

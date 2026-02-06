@@ -1,0 +1,197 @@
+========================================
+SCREENSHOT DEMO COMMANDS FOR gh-api-graveyard
+========================================
+
+This file contains step-by-step commands to run the demo and capture screenshots.
+Run each command in the specified directory and take screenshots as indicated.
+
+SETUP:
+------
+1. Open terminal and navigate to this directory:
+   cd /Users/aditya/repos/screenshot-demo
+
+2. Initialize git and push to GitHub (if not already done):
+   git add .
+   git commit -m "Initial commit: Demo API"
+   gh repo create screenshot-demo --public --source=. --remote=origin --push
+
+
+SCREENSHOT 1: Installation (01-installation.png)
+-------------------------------------------------
+Command:
+   gh extension list
+   # Then install if not installed:
+   gh extension install adylagad/gh-api-graveyard
+   gh extension list
+
+Screenshot: Show the installation process and confirmation
+
+
+SCREENSHOT 2: Scan Command (02-scan.png)
+-----------------------------------------
+Command:
+   gh api-graveyard scan
+
+Screenshot: Capture the terminal showing:
+- Auto-discovery messages
+- Endpoint counts
+- Analysis summary
+- Success message
+
+Expected output should show:
+- Found 11 endpoints
+- Found 20 log entries
+- Never called: 4 endpoints
+- High confidence unused (≥80): 4
+
+
+SCREENSHOT 3: Generated Report (03-report.png)
+-----------------------------------------------
+Command:
+   cat api-graveyard-report.md
+
+Or open in a markdown viewer for better formatting:
+   open api-graveyard-report.md
+
+Screenshot: Capture the formatted report showing:
+- Service name and timestamp
+- Summary section
+- Detailed table with confidence scores
+- Recommendations section
+
+
+SCREENSHOT 4: Dry Run Preview (04-dry-run.png)
+-----------------------------------------------
+Command:
+   gh api-graveyard prune --dry-run
+
+Screenshot: Show the preview output listing:
+- Number of endpoints to remove
+- Each endpoint with method and path
+- Message that no changes were made (dry run)
+
+Expected: 4 endpoints with confidence >= 80:
+- DELETE /products/{id}
+- GET /admin/debug
+- GET /admin/stats
+- POST /legacy/export
+
+
+SCREENSHOT 5: Before OpenAPI Spec (for 06-before-after.png - PART 1)
+---------------------------------------------------------------------
+Command:
+   # View the current spec before pruning
+   cat openapi.yaml | grep -A 2 "paths:" | head -40
+
+Or open in editor:
+   code openapi.yaml
+   # or
+   open openapi.yaml
+
+Screenshot: Capture the openapi.yaml file showing all 11 endpoints
+(This will be used for the before/after comparison)
+
+
+SCREENSHOT 6: Prune Execution (05-prune.png)
+---------------------------------------------
+Command:
+   gh api-graveyard prune
+
+Screenshot: Capture the terminal showing:
+- Analysis progress
+- Endpoints being removed (count)
+- Git operations (branch creation, commit)
+- GitHub push progress
+- Pull request creation
+- PR URL
+
+Expected output:
+- Branch name with timestamp
+- Commit message
+- PR created with URL
+
+
+SCREENSHOT 7: After OpenAPI Spec (for 06-before-after.png - PART 2)
+--------------------------------------------------------------------
+Command:
+   # View the modified spec after pruning
+   cat openapi.yaml | grep -A 2 "paths:" | head -40
+
+Or:
+   code openapi.yaml
+
+Screenshot: Capture the modified openapi.yaml showing only 7 endpoints
+(Combine with SCREENSHOT 5 for before/after comparison)
+
+
+SCREENSHOT 8: Pull Request (07-pull-request.png)
+-------------------------------------------------
+Action:
+   1. Copy the PR URL from SCREENSHOT 6 output
+   2. Open it in your browser
+   3. OR use: gh pr view --web
+
+Screenshot: Capture the GitHub PR page showing:
+- PR title
+- Description with analysis details
+- Endpoints removed list
+- Confidence scores
+- Files changed tab (showing openapi.yaml diff)
+
+
+ADDITIONAL SCREENSHOTS (Optional):
+-----------------------------------
+
+Git Status Before Prune:
+   git status
+   # Should show: nothing to commit, working tree clean
+
+Git Log After Prune:
+   git log --oneline -5
+   # Shows the commit on the prune branch
+
+Branch List:
+   git branch -a
+   # Shows the remove-unused-endpoints-* branch
+
+
+CLEANUP (After screenshots):
+-----------------------------
+If you want to reset and run again:
+
+   # Delete the report file
+   rm api-graveyard-report.md
+   
+   # Close/merge the PR on GitHub
+   gh pr close --delete-branch
+   
+   # Reset to original state
+   git checkout main
+   git branch -D remove-unused-endpoints-*
+   git reset --hard HEAD~1
+
+
+TIPS FOR BETTER SCREENSHOTS:
+-----------------------------
+1. Use a clean terminal with good contrast
+2. Increase terminal font size for readability
+3. Use a terminal with good color support (iTerm2, Warp, etc.)
+4. Clear terminal before each command: clear
+5. For markdown reports, use a viewer like Marked 2 or VS Code preview
+6. For GitHub PR, use browser zoom for better visibility
+7. Capture full terminal window showing command + output
+
+
+SCREENSHOT CHECKLIST:
+---------------------
+[ ] 01-installation.png - Extension installation
+[ ] 02-scan.png - Scan command output
+[ ] 03-report.png - Generated markdown report
+[ ] 04-dry-run.png - Dry run preview
+[ ] 05-prune.png - Prune execution with PR creation
+[ ] 06-before-after.png - OpenAPI spec before/after comparison
+[ ] 07-pull-request.png - GitHub PR page
+
+========================================
+READY TO CAPTURE! 📸
+========================================
