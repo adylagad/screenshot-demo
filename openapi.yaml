@@ -3,133 +3,79 @@ info:
   title: Demo E-commerce API
   version: 1.0.0
   description: Sample API for demonstrating gh-api-graveyard
-
 servers:
-  - url: https://api.example.com/v1
-
+- url: https://api.example.com/v1
 paths:
   /products:
     get:
       summary: List all products
       operationId: listProducts
       tags:
-        - Products
+      - Products
       responses:
         '200':
           description: Successful response
-          
   /products/{id}:
     get:
       summary: Get product by ID
       operationId: getProduct
       tags:
-        - Products
+      - Products
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
       responses:
         '200':
           description: Successful response
-          
-    delete:
-      summary: Delete product
-      operationId: deleteProduct
-      tags:
-        - Products
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
-      responses:
-        '204':
-          description: Product deleted
-          
   /users:
     get:
       summary: List all users
       operationId: listUsers
       tags:
-        - Users
+      - Users
       responses:
         '200':
           description: Successful response
-          
     post:
       summary: Create a new user
       operationId: createUser
       tags:
-        - Users
+      - Users
       responses:
         '201':
           description: User created
-          
   /users/{id}:
     get:
       summary: Get user by ID
       operationId: getUser
       tags:
-        - Users
+      - Users
       parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: string
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
       responses:
         '200':
           description: Successful response
-          
   /orders:
     get:
       summary: List all orders
       operationId: listOrders
       tags:
-        - Orders
+      - Orders
       responses:
         '200':
           description: Successful response
-          
     post:
       summary: Create a new order
       operationId: createOrder
       tags:
-        - Orders
+      - Orders
       responses:
         '201':
           description: Order created
-          
-  /admin/debug:
-    get:
-      summary: Debug endpoint for troubleshooting
-      operationId: debugInfo
-      tags:
-        - Admin
-      responses:
-        '200':
-          description: Debug information
-          
-  /admin/stats:
-    get:
-      summary: Internal statistics endpoint
-      operationId: getStats
-      tags:
-        - Admin
-      responses:
-        '200':
-          description: Statistics data
-          
-  /legacy/export:
-    post:
-      summary: Legacy export endpoint (deprecated)
-      operationId: legacyExport
-      deprecated: true
-      tags:
-        - Legacy
-      responses:
-        '200':
-          description: Export started
